@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Ensures easy coding character -->
+    <meta charset="UTF-8">
+    <!-- Ensures responsiveness on all devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- External CSS stylesheet -->
+     <link rel="stylesheet" href="index.css">
+     <!-- favicon -->
+      <link rel="icon" href="/images/mas-coffee-icon.svg" type="image/svg+xml">
+      <!-- Google font stylesheet -->
+       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <!-- title display on the tab -->
+    <title>Ma's Coffee -- Small-batch coffee</title>
+</head>
+
+<!-- Body section -->
+<body>
+    <!-- HEADER section  -->
+     <div class="header-box">
+        <p>Discount for orders above ₦40,000· Use code <strong>MAS10</strong> for 10% off. </p>
+     </div>
+    <header>
+        <!-- logo  -->
+        <img src="/images/mas-coffee-horizontal.svg"alt='logo'class='logo'>
+
+        <!-- nav links -->
+            <ul>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#story">Our story</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#guide">Brew guide</a></li>
+            </ul>
+        <div class='responsive'>
+            <img src="/images/dark_mode.svg" alt="icon">
+            <img src="/images/shopping_cart.svg" alt="icon">
+               
+        </div>
+    </header>
+
+    <!-- MAIN section -->
+    <main>
+        <section class="hero-section"aria-label='hero-section'>
+      <img src="/images/hero.jpg" alt="A latte with latte art on a wooden counter next to a sack of roasted coffee beans" class="hero-img" />
+         <div class="hero-overlay"></div>  
+      <div class="hero-content">
+        <p class="content">Small-batch roastery · Since 1996</p>
+            <h1>Find Your Perfect Cup,</br> One Bean at a Time</h1>
+            <p class="text">Explore carefully selected coffee beans and freshly made drinks crafted to make every sip special. Whether you love a bold espresso, a smooth latte, or the rich aroma of beans brewed at home, you’ll find a new favorite here.</p>
+            <a href="#shop"class="btn btn-shop">Shop Here</a> 
+            <a href="#story"class=" btn btn-story">Meet Ma</a> 
+       </div>
+        
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlight-box" aria-label="Why Ma's Coffee">
+      <div class="highlight">
+        <span class="highlight-icon">☕</span>
+        <div>
+            <strong>Freshly prepared</strong>
+            <p>5-10mins of freshly prepared coffee</p>
+        </div>
+    </div>
+      <div class="highlight">
+        <span class="highlight-icon">🌱</span>
+        <div>
+            <strong>Direct trade</strong>
+            <p>Fair prices for every customers</p>
+        </div>
+    </div>
+      <div class="highlight">
+        <span class="highlight-icon">💰</span>
+        <div>
+            <strong>Discount</strong>
+            <p>On every order over #40000</p>
+        </div>
+    </div>
+    </section>
+
+    <section class="shop"aria-label='store-categories'id='shop'>
+        
+        <div class="shop-top">
+          <p class="eyebrow">The shop</p>
+          <h2 class="section-title">Fresh from the roaster</h2>
+        </div>
+       
+        <!-- Products links -->
+         <div class='product' aria-label="category">
+        <a href="">All Products</a>
+        <a href="">Coffee beans</a>
+        <a href="">Coffee drinks</a>
+        <a href="">Gears</a>
+        <a href="">Treats</a>
+        <a href="">Hot Tea & Other drinks</a>
+        </div>
+
+        <!-- All products listed -->
+        <div class="product-inview"></div>
+
+        <!-- Quick product search -->
+        <div class="store-input" aria-label="quick search">
+            <aside class="filters" id="filters" aria-label="Filter products">
+          <div class="filter-group">
+            <label for="searchInput" class="filter-label">Search</label>
+            <div class="search">
+              <img src="/images/search.svg">
+              <input type="search" id="searchInput" placeholder="Try “chocolate” or “Kenya”" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Roast level</span>
+            <div class="roast-options" id="roastOptions">
+              <label class="check"><input type="checkbox" value="light" /> <span class="roast-dot roast-dot--light"></span> Light</label>
+              <label class="check"><input type="checkbox" value="medium" /> <span class="roast-dot roast-dot--medium"></span> Medium</label>
+              <label class="check"><input type="checkbox" value="dark" /> <span class="roast-dot roast-dot--dark"></span> Dark</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="priceRange" class="filter-label">Max price: <strong id="priceValue">#40000</strong></label>
+            <input type="range" id="priceRange" min="2500" max="40000" step="1" value="40000" />
+            <div class="range-scale"><span>₦2500</span><span>₦40000</span></div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Show only</span>
+            <label class="check"><input type="checkbox" id="inStockOnly" /> In stock</label>
+            <label class="check"><input type="checkbox" id="onSaleOnly" /> On sale</label>
+            <label class="check"><input type="checkbox" id="favOnly" /> My favourites</label>
+          </div>
+
+          <button class="btn-text" id="resetFilters" type="button">Reset all filters</button>
+        </aside>
+         <div class="products">
+          <div class="toolbar">
+            <p id="resultCount" class="muted" aria-live="polite">Loading products…</p>
+            <label class="sort">
+              <span class="muted">Sort by</span>
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="asc">Price: low to high</option>
+                <option value="desc">Price: high to low</option>
+                <option value="rating">Top rated</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="store-header">
+            <button id="currency-toggle-btn"><img src="/images/attach_money.svg"></button>
+          </div>
+
+          <div class="grid" id="productGrid" aria-busy="true">
+            <!-- skeletons while the API loads -->
+            <div class="card card-skeleton"></div>
+            <div class="card card-skeleton"></div>
+            <div class="card card-skeleton"></div>
+            <div class="card card-skeleton"></div>
+            <div class="card card-skeleton"></div>
+            <div class="card card-skeleton"></div>
+            <div class="card card-skeleton"></div>
+            <div class="card card-skeleton"></div>
+          </div>
+
+          <div class="empty" id="emptyState" hidden>
+            <p class="empty-title">No coffee matches those filters.</p>
+            <p class="muted">Try widening the price range or clearing the search.</p>
+            <button class="btn-outline" id="emptyReset" type="button">Clear filters</button>
+          </div>
+
+          <div class="error" id="errorState" hidden>
+            <p class="empty-title">We couldn't load the products.</p>
+            <p class="muted" id="errorMessage"></p>
+            <button class="btn-shop" id="retryBtn" type="button">Try again</button>
+          </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- STORY section -->
+    <section class="story"id='story'>
+      <div class="story-inner">
+        <div class="story-media">
+          <img src="/images/house-blend.jpg" alt="Ma's House Blend coffee bag tied with twine" loading="lazy" />
+          <div class="story-stamp">Est.<br /><strong>1996</strong></div>
+        </div>
+        <div class="story-text">
+          <p class="eyebrow">Our story</p>
+          <h2 class="section-title">It started in Ma's kitchen.</h2>
+          <p>Every morning, Ma roasted a handful of beans in a cast-iron pan and the whole street knew it was time to wake up. Neighbours started knocking, then friends of neighbours. Twenty-something years later we still roast in small batches, still taste every lot, and still believe a good cup should feel like home.</p>
+          <ul class="stats">
+            <li><strong>12</strong><span>Partner farms</span></li>
+            <li><strong>48h</strong><span>Roast to door</span></li>
+            <li><strong>4.8★</strong><span>Average rating</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services"id='services'>
+        <p class="eyebrow">Here at Ma's we offer some top-notch services which are; </p>
+
+        <div class="service-box">
+            <div class="service">
+                <img src="/images/cofee-type.png" class="service-icon">
+                <p> Freshly prepared Coffee </p>
+            </div>
+            <div class="service">
+                <img src="/images/cofee-bean.png" class="service-icon"></li>
+                <p> Whole or fround beans to enjoy at home </p>
+            </div>
+          <div class="service">
+              <img src="/images/Perfect-Grinding-Coffee-Beans.jpeg" class="service-icon"></li>
+              <p> We grind to suit your taste</p>
+          </div>
+          <div class="service">
+              <img src="/images/catering.webp" class="service-icon"></li>
+            <p> Coffee Catering - we deliver for all sorts of events </p>
+            </div>
+          <div class="service">
+              <img src="/images/tips.jpg" class="service-icon"></li>
+         <p> Brewing advices </p>
+            </div>
+          </div>
+    </section>
+    <!-- Brew guide -->
+    <section class="guide"id='guide'>
+      <p class="eyebrow">Brew guide</p>
+      <h2 class="section-title">Three ways Ma brews</h2>
+      <div class="brew-grid">
+        <article class="brew-card">
+            <span class="brew-num">01</span>
+            <h3>Pour-over</h3>
+            <p>15 g coffee, 250 g water at 94°C. Bloom 30 s, then pour slowly in circles. Ready in 3 minutes.</p>
+        </article>
+        <article class="brew-card">
+            <span class="brew-num">02</span>
+            <h3>French press</h3>
+            <p>30 g coarse coffee, 500 g water. Steep 4 minutes, stir the crust, press gently and pour.</p>
+        </article>
+        <article class="brew-card">
+            <span class="brew-num">03</span>
+            <h3>Espresso</h3>
+            <p>18 g fine coffee in, 36 g out in about 28 seconds. Adjust the grind until it tastes sweet.</p>
+        </article>
+      </div>
+    </section>
+
+     <!-- Newsletter -->
+    <section class="newsletter" id="contact">
+      <div class="container newsletter-inner">
+        <div>
+          <h2 class="section-title section-title--light">Join Ma's morning letter</h2>
+          <p>New roasts, brewing tips and the occasional family recipe. No spam, ever.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+          <button class="btn btn-letter" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand"><img src="/images/mas-coffee-horizontal.svg"></a>
+        <p class="muted">14 Roastery Lane · Open daily 7am–6pm<br />hello@mascoffee.com<br/>call : +234 906-6754-307</p>
+      </div>
+      <div class="footer-links">
+        <a href="#shop">Shop</a>
+        <a href="#story">Our story</a>
+        <a href="#services">Services</a>
+        <a href="#guide">Brew guide</a>
+        <a href="#contact">Newsletter</a>
+      </div>
+      <p class="muted footer-copy">© <span id="year"></span> Ma's Coffee. Roasted with love.</p>
+    </div>
+    </footer>
+
+     <!-- Cart drawer -->
+  <div class="backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="shipping-bar">
+      <p id="shippingText" class="muted"></p>
+      <div class="progress">
+        <span id="shippingProgress"></span>
+    </div>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-empty" id="cartEmpty">
+      <img src="images/mas-mug.png" alt="" />
+      <p class="empty-title">Your cart is empty</p>
+      <p class="muted">Ma's waiting to put the kettle on.</p>
+      <a href="#shop" class="btn btn-shop" id="cartShopLink">Start shopping</a>
+    </div>
+    <div class="drawer-foot" id="cartFoot">
+      <form class="promo" id="promoForm">
+        <label for="promoInput" class="sr-only">Promo code</label>
+        <input id="promoInput" placeholder="Promo code" autocomplete="off" />
+        <button class="btn btn--outline" type="submit">Apply</button>
+      </form>
+      <p class="promo-msg" id="promoMsg"></p>
+      <dl class="totals">
+        <div>
+            <dt>Subtotal</dt>
+            <dd id="subtotal">$0.00</dd>
+        </div>
+        <div id="discountRow" hidden>
+            <dt>Discount</dt>
+            <dd id="discount">−$0.00</dd>
+        </div>
+        <div>
+            <dt>Shipping</dt>
+            <dd id="shipping">$0.00</dd>
+        </div>
+        <div class="totals-grand">
+            <dt>Total</dt>
+            <dd id="total">$0.00</dd>
+        </div>
+      </dl>
+      <button class="btn btn-shop btn--block" id="checkoutBtn">Checkout</button>
+      <button class="btn btn-text btn--block" id="clearCart">Clear cart</button>
+    </div>
+  </aside>
+   <!-- Product quick view -->
+  <div id="productModal" class="product-modal" hidden>
+  <div class="product-modal-overlay"></div>
+  <div class="product-modal-content">
+    <button id="closeProductModal" class="product-modal-close"> ✕ </button>
+    <div class="modal-image">
+      <img id="modalProductImage" src="" alt="">
+    </div>
+    <div class="modal-details">
+      <p id="modalCategory" class="modal-category"></p>
+      <h2 id="modalTitle"></h2>
+      <div id="modalRating"></div>
+      <div id="modalPrice"></div>
+      <p id="modalDescription"></p>
+      <div id="modalNotes" class="modal-notes"></div>
+      <div id="modalRoast"></div>
+      <div id="modalSize"></div>
+      <div id="modalStock"></div>
+       <div class="modal-actions">
+        <div class="modal-quantity">
+          <span>Quantity</span>
+          <div class="qty">
+            <button id="quickQtyDecrease" type="button" aria-label="Decrease quantity">−</button>
+            <output id="quickQty" aria-live="polite">1</output>
+            <button id="quickQtyIncrease" type="button" aria-label="Increase quantity">+</button>
+          </div>
+        <button id="modalAddCart">
+          Add To Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <script src="index.js"></script>
+</body>
+</html>
