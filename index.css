@@ -1284,7 +1284,7 @@ input[type="range"]{
     .logo{ width: 190px; height: 62px; }
     .responsive{ margin-right: 2rem; gap: 1rem; width: auto; }
     header ul{ order: 3; width: 100%; justify-content: center; gap: 1.2rem; padding-bottom: 0.7rem; }
-    header ul li a{ font-size: 16px; }
+    header ul li a{ font-size: 12px; }
     .hero-content{ padding: 3.5rem 1.5rem; }
     .highlight-box{ grid-template-columns: 1fr; margin-inline: 1.25rem; }
     .eyebrow, .section-title, .muted{ margin-left: 1.25rem; }
